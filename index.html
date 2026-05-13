@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cryped — AI Crypto Price Prediction</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Header -->
+    <header class="site-header">
+      <div class="logo">
+        <span class="logo-wordmark">Cryped</span>
+        <span class="logo-tagline">AI Price Prediction</span>
+      </div>
+      <nav class="site-nav">
+        <a href="tos.html" class="nav-link">Terms</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="page-content">
+      <!-- Search Section -->
+      <section class="search-section anim-fade-up">
+        <div class="search-eyebrow">CRYPTO INTELLIGENCE</div>
+        <h1 class="search-headline">Predict price movements with AI</h1>
+        <p class="search-subtitle">Enter a coin symbol to generate multi-timeframe predictions powered by technical analysis and sentiment intelligence.</p>
+        
+        <form class="search-form" id="search-form">
+          <div class="search-input-wrapper">
+            <input 
+              type="text" 
+              id="coin-input" 
+              class="search-input" 
+              placeholder="BTC, ETH, SOL..." 
+              maxlength="15"
+              autocomplete="off"
+              spellcheck="false"
+              autocapitalize="characters"
+            />
+            <button type="submit" class="search-submit" id="search-submit">
+              <span class="btn-text">Analyze</span>
+              <span class="btn-loader spinner"></span>
+            </button>
+          </div>
+          <p class="search-error" id="search-error"></p>
+        </form>
+      </section>
+
+      <!-- Token Budget Panel -->
+      <section class="budget-section" id="budget-section">
+        <button class="budget-toggle" id="budget-toggle" aria-expanded="false">
+          <span class="toggle-label">Token Budget</span>
+          <svg class="toggle-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </button>
+        <div class="budget-content" id="budget-content" hidden>
+          <div class="budget-description">Control how much historical data is used for prediction. More candles = more context = higher token cost.</div>
+          
+          <div class="slider-row">
+            <label class="slider-label">
+              <span class="slider-name">1h candles</span>
+              <span class="slider-value" id="value-1h">28</span>
+            </label>
+            <input type="range" id="slider-1h" class="slider" min="0" max="28" value="28"/>
+          </div>
+          
+          <div class="slider-row">
+            <label class="slider-label">
+              <span class="slider-name">15m candles</span>
+              <span class="slider-value" id="value-15m">10</span>
+            </label>
+            <input type="range" id="slider-15m" class="slider" min="0" max="20" value="10"/>
+          </div>
+          
+          <div class="slider-row">
+            <label class="slider-label">
+              <span class="slider-name">30m candles</span>
+              <span class="slider-value" id="value-30m">10</span>
+            </label>
+            <input type="range" id="slider-30m" class="slider" min="0" max="20" value="10"/>
+          </div>
+          
+          <div class="slider-row">
+            <label class="slider-label">
+              <span class="slider-name">1m candles</span>
+              <span class="slider-value" id="value-1m">20</span>
+            </label>
+            <input type="range" id="slider-1m" class="slider" min="0" max="20" value="20"/>
+          </div>
+          
+          <div class="budget-footer">
+            <span class="token-estimate-label">Estimated tokens:</span>
+            <span class="token-estimate-value mono" id="token-estimate">1,240</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Results Section (hidden by default) -->
+      <section class="results-section" id="results-section" hidden>
+        <!-- Results Header -->
+        <div class="results-header">
+          <h2 class="results-coin mono" id="results-coin">BTC</h2>
+          <div class="results-meta">
+            <span class="results-timestamp dim" id="results-timestamp"></span>
+            <button class="results-refresh" id="results-refresh" title="Refresh analysis">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                <path d="M14 8a6 6 0 1 1-2.7-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                <path d="M14 3v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Cache Indicator Bar -->
+        <div class="cache-bar" id="cache-bar">
+          <span class="cache-chip cache-hit" data-key="price">Price</span>
+          <span class="cache-chip cache-hit" data-key="crawl">Crawl</span>
+          <span class="cache-chip cache-hit" data-key="analysis">Analysis</span>
+          <span class="cache-chip cache-hit" data-key="sentiment">Sentiment</span>
+          <span class="cache-chip cache-hit" data-key="prediction">Prediction</span>
+        </div>
+
+        <!-- Predictions Grid -->
+        <div class="predictions-grid" id="predictions-grid">
+          <!-- Skeleton cards injected by JS -->
+        </div>
+
+        <!-- Analysis Panel -->
+        <div class="analysis-panel" id="analysis-panel">
+          <h3 class="panel-title">Technical Analysis</h3>
+          <p class="analysis-summary" id="analysis-summary"></p>
+          <div class="indicators-grid">
+            <div class="indicator-chip">
+              <span class="indicator-label">RSI 1H</span>
+              <span class="indicator-value mono" id="rsi-1h"></span>
+            </div>
+            <div class="indicator-chip">
+              <span class="indicator-label">RSI 15M</span>
+              <span class="indicator-value mono" id="rsi-15m"></span>
+            </div>
+            <div class="indicator-chip">
+              <span class="indicator-label">Trend</span>
+              <span class="indicator-value" id="trend-direction"></span>
+              <span class="indicator-strength" id="trend-strength"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentiment Panel -->
+        <div class="sentiment-panel" id="sentiment-panel">
+          <h3 class="panel-title">Market Sentiment</h3>
+          <div class="sentiment-layout">
+            <div class="sentiment-gauge-wrapper">
+              <svg class="sentiment-gauge" id="sentiment-gauge" viewBox="0 0 160 90"></svg>
+              <div class="sentiment-score-wrapper">
+                <span class="sentiment-score mono" id="sentiment-score"></span>
+                <span class="sentiment-label" id="sentiment-label"></span>
+              </div>
+            </div>
+            <div class="sentiment-details">
+              <div class="bias-badge" id="bias-badge"></div>
+              <div class="signals-list">
+                <div class="signals-column">
+                  <h4 class="signals-title bullish">Bullish Signals</h4>
+                  <ul class="signal-items" id="bullish-signals"></ul>
+                </div>
+                <div class="signals-column">
+                  <h4 class="signals-title bearish">Bearish Signals</h4>
+                  <ul class="signal-items" id="bearish-signals"></ul>
+                </div>
+              </div>
+              <div class="themes-list">
+                <h4 class="signals-title">Key Themes</h4>
+                <div class="theme-tags" id="key-themes"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reasoning Panel -->
+        <div class="reasoning-panel" id="reasoning-panel">
+          <h3 class="panel-title">AI Reasoning</h3>
+          <p class="reasoning-body" id="reasoning-body"></p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="footer-links">
+        <a href="tos.html" class="footer-link">Terms of Service</a>
+        <span class="footer-separator">•</span>
+        <a href="privacy.html" class="footer-link">Privacy Policy</a>
+      </div>
+      <p class="footer-disclaimer">Cryped provides AI-generated analysis for informational purposes only. Not financial advice. Cryptocurrency investments carry substantial risk.</p>
+    </footer>
+  </div>
+
+  <!-- JS Entry Point -->
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
