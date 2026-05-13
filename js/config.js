@@ -1,5 +1,5 @@
 // Orchestrator endpoint - change this when deploying
-export const ORCHESTRATOR_URL = "https://cryped-official-orchestrator.hf.space";
+export const ORCHESTRATOR_URL = "https://cryped-officials-orchestrator.hf.space";
 
 // Default candle limits per interval
 export const DEFAULT_CANDLE_LIMITS = {
